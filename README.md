@@ -1,3 +1,25 @@
+# NYC 311 Noise Complaint Data Pipeline | Google Cloud
+
+Cloud analytics project for understanding NYC 311 noise complaints across boroughs, complaint categories and resolution times.
+
+## Architecture
+
+NYC 311 API → Cloud Functions / Pub/Sub → Cloud Storage → Dataproc / PySpark → BigQuery → Looker Studio.
+
+![Pipeline architecture](logos/nyc_pipeline_flow.jpg)
+
+## Repository guide
+
+- [Spark transformations](spark/streaming.ipynb) — batch CSV cleanup and enrichment.
+- [BigQuery analytical SQL](Bigquery/nyc_noise_complaints.sql) — complaint counts and resolution metrics.
+- [Project report](NYC_Noise_Complaints.pdf).
+
+## Reproducibility and limitations
+
+Create your own GCP resources, substitute your bucket and BigQuery project/dataset identifiers, and use Application Default Credentials or a least-privilege service identity. The notebook implements batch CSV processing, not Spark Structured Streaming. Cloud resources and dashboard are not verified live. Retain source identifiers and validate duplicates, timestamps and nulls before interpreting results.
+
+## Original implementation walkthrough
+
 # NYC 311 Noise Complaint Analysis
 
 ## Overview

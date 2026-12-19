@@ -172,3 +172,14 @@ To ensure that the analysis conducted on the NYC 311 Noise Complaint dataset can
    - The output of the analysis can be viewed in Looker Studio dashboards.
 
 
+
+## Reusable batch job and tests
+
+The original notebook is preserved. [spark/batch_transform.py](spark/batch_transform.py) provides a parameterized batch variant that retains source IDs, filters noise complaints and parses timestamps. Requires PySpark 3.5+ and Java.
+
+```bash
+spark-submit spark/batch_transform.py --input gs://your-bucket/raw/311.csv --output gs://your-bucket/curated/noise/
+python -m unittest discover -s tests
+```
+
+Use [config/example.env](config/example.env) as a reference for resource names, and run [Bigquery/data_quality_checks.sql](Bigquery/data_quality_checks.sql) after replacing the table identifier. No cloud resources were deployed or changed by this refactor.
